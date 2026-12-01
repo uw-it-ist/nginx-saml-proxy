@@ -1,5 +1,9 @@
 # nginx-saml-proxy
 
+For Kubernetes Gateway API/kgateway, see the separate [gRPC Gateway adapter](gateway-auth/README.md).
+It reuses this service's sessions and login endpoints and has its own
+`Dockerfile.gateway-auth`; the existing SAML image remains usable during migration.
+
 This docker image can be used as a standalone proxy for an nginx `auth_request`
 authentication. You supply it a UW-registered SAML Entity ID and ACS postback
 URL, the proxy will take care of the rest.
