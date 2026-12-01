@@ -1,0 +1,22 @@
+name: Gateway authentication
+on:
+  push:
+    paths: ['gateway-auth/**', 'Dockerfile.gateway-auth', '.github/workflows/gateway-auth.yml']
+  pull_request:
+    paths: ['gateway-auth/**', 'Dockerfile.gateway-auth', '.github/workflows/gateway-auth.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: gateway-auth/go.mod
+          cache-dependency-path: gateway-auth/go.sum
+      - run: go test -race ./...
+        working-directory: gateway-auth
+      - run: go vet ./...
+        working-directory: gateway-auth
+      - run: docker build -f Dockerfile.gateway-auth .

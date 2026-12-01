@@ -1,0 +1,11 @@
+FROM golang:1.25.7 AS build
+WORKDIR /src
+COPY gateway-auth/go.mod gateway-auth/go.sum ./
+RUN go mod download
+COPY gateway-auth/ ./
+RUN go test ./... && CGO_ENABLED=0 go build -trimpath -ldflags='-s -w' -o /saml-gateway-auth .
+
+FROM gcr.io/distroless/static-debian12:nonroot
+COPY --from=build /saml-gateway-auth /saml-gateway-auth
+EXPOSE 9000 8081
+ENTRYPOINT ["/saml-gateway-auth"]
